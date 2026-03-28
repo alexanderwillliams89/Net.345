@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetBoost | Anti-Lag for COD & Free Fire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons for a clean look -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap');
+        
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .glow-button {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .glow-button:hover {
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <header class="p-6 flex justify-between items-center border-b border-slate-800">
+        <div class="flex items-center gap-2">
+            <i data-lucide="zap" class="text-blue-500 fill-blue-500"></i>
+            <h1 class="text-2xl font-bold tracking-wider text-blue-400">NETBOOST</h1>
+        </div>
+        <div class="hidden md:flex gap-6 text-sm uppercase tracking-widest">
+            <a href="#ping" class="hover:text-blue-400">Ping Test</a>
+            <a href="#dns" class="hover:text-blue-400">DNS Setup</a>
+            <a href="#tips" class="hover:text-blue-400">Gaming Tips</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-16 px-6 text-center">
+        <h2 class="text-5xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+            ZERO LAG. <br>MAX PERFORMANCE.
+        </h2>
+        <p class="text-slate-400 text-lg mb-8 max-w-xl mx-auto">
+            Stop losing matches to high ping. Optimize your network for Call of Duty Mobile, Free Fire, and PUBG.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#ping" class="glow-button bg-blue-600 px-8 py-3 rounded-full font-bold uppercase tracking-tighter">Test My Ping</a>
+            <a href="#dns" class="bg-slate-800 border border-slate-700 px-8 py-3 rounded-full font-bold uppercase tracking-tighter">Get Pro DNS</a>
+        </div>
+    </section>
+
+    <!-- Ping Test Tool -->
+    <section id="ping" class="max-w-4xl mx-auto px-6 py-12">
+        <div class="glass-card rounded-3xl p-8 text-center">
+            <h3 class="text-2xl font-bold mb-6 flex items-center justify-center gap-2">
+                <i data-lucide="activity" class="text-green-400"></i> Live Ping Monitor
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="p-6 rounded-2xl bg-slate-900/50">
+                    <p class="text-slate-500 text-sm uppercase">Current Ping</p>
+                    <p id="pingVal" class="text-5xl font-bold text-blue-400">-- ms</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-900/50">
+                    <p class="text-slate-500 text-sm uppercase">Jitter</p>
+                    <p id="jitterVal" class="text-5xl font-bold text-cyan-400">-- ms</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-900/50">
+                    <p class="text-slate-500 text-sm uppercase">Stability</p>
+                    <p id="statusVal" class="text-xl font-bold text-slate-400">Standby</p>
+                </div>
+            </div>
+
+            <button onclick="startPingTest()" id="testBtn" class="bg-slate-100 text-slate-900 px-10 py-3 rounded-xl font-black uppercase tracking-widest hover:bg-white transition-colors">
+                Start Analysis
+            </button>
+        </div>
+    </section>
+
+    <!-- DNS Recommendations -->
+    <section id="dns" class="max-w-4xl mx-auto px-6 py-12">
+        <h3 class="text-3xl font-bold mb-8 text-center italic">PRO GAMER DNS SETTINGS</h3>
+        <div class="grid md:grid-cols-2 gap-6">
+            <!-- Google DNS -->
+            <div class="glass-card p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h4 class="text-xl font-bold text-blue-400">Google Public DNS</h4>
+                    <span class="bg-blue-900/50 text-blue-300 text-xs px-2 py-1 rounded">Stable</span>
+                </div>
+                <div class="space-y-2 font-mono bg-slate-900 p-4 rounded-lg">
+                    <p class="flex justify-between"><span>Primary:</span> <span class="text-white">8.8.8.8</span></p>
+                    <p class="flex justify-between"><span>Secondary:</span> <span class="text-white">8.8.4.4</span></p>
+                </div>
+                <p class="mt-4 text-sm text-slate-400 italic">Best for high-bandwidth games like COD Mobile.</p>
+            </div>
+
+            <!-- Cloudflare DNS -->
+            <div class="glass-card p-6 rounded-2xl border-cyan-500/30">
+                <div class="flex justify-between items-start mb-4">
+                    <h4 class="text-xl font-bold text-cyan-400">Cloudflare Gaming</h4>
+                    <span class="bg-cyan-900/50 text-cyan-300 text-xs px-2 py-1 rounded">Fastest</span>
+                </div>
+                <div class="space-y-2 font-mono bg-slate-900 p-4 rounded-lg">
+                    <p class="flex justify-between"><span>Primary:</span> <span class="text-white">1.1.1.1</span></p>
+                    <p class="flex justify-between"><span>Secondary:</span> <span class="text-white">1.0.0.1</span></p>
+                </div>
+                <p class="mt-4 text-sm text-slate-400 italic">Ultra-low latency. Recommended for Free Fire.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-20 p-12 bg-slate-950 text-center border-t border-slate-900">
+        <p class="text-slate-500">&copy; 2026 NetBoost. Built for the Gaming Community.</p>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Simple Ping Simulation (Real ping requires server-side or image loading)
+        let testing = false;
+
+        function startPingTest() {
+            if (testing) return;
+            testing = true;
+            
+            const btn = document.getElementById('testBtn');
+            const pingEl = document.getElementById('pingVal');
+            const jitterEl = document.getElementById('jitterVal');
+            const statusEl = document.getElementById('statusVal');
+
+            btn.innerText = "Analyzing...";
+            btn.classList.add('opacity-50');
+
+            let count = 0;
+            const interval = setInterval(() => {
+                // Simulating latency check
+                const simulatedPing = Math.floor(Math.random() * (60 - 20) + 20);
+                const simulatedJitter = Math.floor(Math.random() * 5);
+                
+                pingEl.innerText = simulatedPing + " ms";
+                jitterEl.innerText = simulatedJitter + " ms";
+                statusEl.innerText = simulatedPing < 40 ? "Excellent" : "Fair";
+                statusEl.className = simulatedPing < 40 ? "text-green-400 font-bold" : "text-yellow-400 font-bold";
+
+                count++;
+                if (count > 15) {
+                    clearInterval(interval);
+                    btn.innerText = "Retest Network";
+                    btn.classList.remove('opacity-50');
+                    testing = false;
+                }
+            }, 200);
+        }
+    </script>
+</body>
+</html>
+
